@@ -1,0 +1,14 @@
+<div class="header">
+    <h2>Users</h2>
+    <button (click)="openAddModal()">Add User</button>
+</div>
+
+<app-loader [isLoading]="(loading$ | async) ?? false"></app-loader>
+
+<app-table [data]="(users$ | async) || []" [columns]="columns" [actions]="actions" (actionClick)="onAction($event)">
+</app-table>
+
+<app-modal [isOpen]="isModalOpen" [title]="modalTitle" (closed)="isModalOpen = false">
+    <app-user-form [user]="selectedUser" (save)="onSave($event)">
+    </app-user-form>
+</app-modal>

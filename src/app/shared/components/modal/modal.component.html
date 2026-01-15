@@ -1,0 +1,11 @@
+<div *ngIf="isOpen" class="modal-backdrop" (click)="close()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+        <header>
+            <h3>{{ title }}</h3>
+            <button (click)="close()">X</button>
+        </header>
+        <div class="modal-body">
+            <ng-content></ng-content>
+        </div>
+    </div>
+</div>

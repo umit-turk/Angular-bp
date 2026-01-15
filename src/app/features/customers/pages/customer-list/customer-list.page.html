@@ -1,0 +1,14 @@
+<div class="header">
+    <h2>Customers</h2>
+    <button (click)="openAddModal()">Add Customer</button>
+</div>
+
+<app-loader [isLoading]="(loading$ | async) ?? false"></app-loader>
+
+<app-table [data]="(customers$ | async) || []" [columns]="columns" [actions]="actions" (actionClick)="onAction($event)">
+</app-table>
+
+<app-modal [isOpen]="isModalOpen" [title]="modalTitle" (closed)="isModalOpen = false">
+    <app-customer-form [customer]="selectedCustomer" (save)="onSave($event)">
+    </app-customer-form>
+</app-modal>

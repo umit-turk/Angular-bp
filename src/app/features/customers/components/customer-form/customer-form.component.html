@@ -1,0 +1,11 @@
+<form [formGroup]="form" (ngSubmit)="submit()">
+    <div>
+        <label>Name</label>
+        <input formControlName="name" />
+    </div>
+    <div>
+        <label>Email</label>
+        <input formControlName="email" />
+    </div>
+    <button type="submit" [disabled]="form.invalid">Save</button>
+</form>

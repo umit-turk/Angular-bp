@@ -1,0 +1,28 @@
+<div class="content-container">
+    <div class="header">
+        <a routerLink="/customers" class="back-link">&larr; Back to List</a>
+        <h2>Customer Details</h2>
+    </div>
+
+    <app-loader [isLoading]="(loading$ | async) ?? false"></app-loader>
+
+    <div *ngIf="customer$ | async as customer" class="detail-card">
+        <div class="detail-row">
+            <span class="label">ID:</span>
+            <span class="value">{{ customer.id }}</span>
+        </div>
+        <div class="detail-row">
+            <span class="label">Name:</span>
+            <span class="value">{{ customer.name }}</span>
+        </div>
+        <div class="detail-row">
+            <span class="label">Email:</span>
+            <span class="value">{{ customer.email }}</span>
+        </div>
+        <div class="detail-row">
+            <span class="label">Phone:</span>
+            <span class="value">{{ customer.phone }}</span>
+        </div>
+
+    </div>
+</div>
